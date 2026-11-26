@@ -59,17 +59,17 @@ Your identification has been saved in /root/.ssh/id_ed25519
 Your public key has been saved in /root/.ssh/id_ed25519.pub
 The key fingerprint is:
 SHA256:AxmPi3vCNMQqu8KdVX1R/KHFRBL45a4x7/KADikHQc8 analista-lab2
-root@ubuntu:~$ ls -l ~/.ssh/id_ed25519*
--rw------- 1 root root 399 Nov 26 19:43 /root/.ssh/id_ed25519
--rw------- 1 root root 95 Nov 26 19:43 /root/.ssh/id_ed25519.pub
+root@ubuntu:~$ ls -l ~/.ssh/id_******
+-rw------- 1 root root 399 Nov 26 19:43 /root/.ssh/id_*********
+-rw------- 1 root root 95 Nov 26 19:43 /root/.ssh/id_******.pub
 root@ubuntu:~$ cat ~/.ssh/id_ed25519.pub
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFlyuwcy8IlPkoQBNAdCPPmWu6bryocFRLR6RrX2g/8P analista-lab2
+ssh-******* AAAAC3NzaC1lZDI1NTE5AAAAIFlyuwcy8IlPkoQBNAdCPPmWu6bryocFRLR6RrX2g/8P analista-lab2
 root@ubuntu:~$ ssh-keygen -lf ~/.ssh/id_ed25519.pub
 256 SHA256:AxmPi3vCNMQqu8KdVX1R/KHFRBL45a4x7/KADikHQc8 analista-lab2 (ED25519)
 ///
 
 ### Explicação:
-gerei as chaves Ed25519 é a chave pública; a chave pública funciona no servidor. O ficheiro id_ed25519 é a chave privada; a chave privada fica guardada só no equipamento do analista e nunca no GitHub. As permissões restritas (-rw-------) impedem que outros utilizadores leiam a chave privada.
+gerei as chaves, chave pública; a chave pública funciona no servidor. O ficheiro id_****** é a chave privada; a chave privada fica guardada só no equipamento do analista e nunca no GitHub. As permissões restritas (-rw-------) impedem que outros utilizadores leiam a chave privada.
 
 ## Prova 2 - Instalação da chave (B3 e B4)
 ///Terminal:
@@ -124,7 +124,7 @@ root@ubuntu:~$ visitante ssh -o PubkeyAuthentication=no analista@10.10.10.1
 analista@10.10.10.1: Permission denied (publickey).
 root@ubuntu:~$ visitante ssh root@10.10.10.1
 root@10.10.10.1: Permission denied (publickey).
-root@ubuntu:~$ visitante ssh -i ~/.ssh/id_ed25519 analista@10.10.10.1 whoami
+root@ubuntu:~$ visitante ssh -i ~/.ssh/id_****** analista@10.10.10.1 whoami
 analista
 ///
 
@@ -160,7 +160,7 @@ Configurei a firewall para bloquear todas as entradas por defeito.
 ///Terminal:
 root@ubuntu:~$ for i in 1 2 3 4 5 6 7 8
 > do
-> visitante ssh -i ~/.ssh/id_ed25519 analista@10.10.10.1 true
+> visitante ssh -i ~/.ssh/id_******* analista@10.10.10.1 true
 > echo "tentativa $i"
 > done
 tentativa 1
@@ -194,7 +194,7 @@ outros serviços, e ainda é enviada durante a autenticação. A chave SSH, usa 
 não pode ser adivinhada por tentativa e erro.
 
 ## 2. Qual das duas chaves pode ser partilhada, e qual nunca pode sair do portátil? Porquê?
-A chave pública (id_ed25519.pub) pode ser partilhada e copiada para os servidores, porque serve apenas como “fechadura” para verificar a identidade. A chave privada (*id_ed25519*) nunca pode ser partilhada, pois é a chave privada que prova quem somos e abre o acesso dos nossos servidores.
+A chave pública (id_ed25519.pub) pode ser partilhada e copiada para os servidores, porque serve apenas como “fechadura” para verificar a identidade. A chave privada (*id_******) nunca pode ser partilhada, pois é a chave privada que prova quem somos e abre o acesso dos nossos servidores.
 OBS: quem tem a chave privada consegue entrar no servidor.
 
 ## 3. Porque é que testámos a entrada com a chave (B4) antes de desligar a palavra-passe (C1)?
